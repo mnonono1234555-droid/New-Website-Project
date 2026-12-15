@@ -28,7 +28,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Hero Container & Radial Rays */
 .hero {
   position: relative;
   min-height: 100vh;
@@ -66,7 +65,7 @@ body {
   z-index: 0;
 }
 
-/* String Lights */
+
 .string-lights {
   position: absolute;
   top: 0;
@@ -687,7 +686,7 @@ body {
   max-width: 15.5rem;
 }
 
-/* Responsive Breakpoints */
+
 @media (max-width: 64rem) {
   .features-wrapper {
     padding: 3rem 1.75rem;
@@ -707,5 +706,266 @@ body {
   .features-grid {
     grid-template-columns: 1fr;
     gap: 2.25rem;
+  }
+}
+
+
+/* Full-Bleed Burger Promo Banner */
+.burger-promo {
+  position: relative;
+  width: 100%;
+  min-height: 28rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #1e130c;
+}
+
+.burger-promo__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.burger-promo__overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 0, 0, 0.28) 0%,
+    rgba(0, 0, 0, 0.14) 65%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.burger-promo__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  user-select: none;
+}
+
+.burger-promo__script-top {
+  font-family: "Pacifico", cursive;
+  color: #ffffff;
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.05;
+  transform: rotate(-5deg);
+  margin-bottom: -0.35rem;
+  text-shadow: 0 0.18rem 0.65rem rgba(0, 0, 0, 0.55);
+  position: relative;
+  z-index: 2;
+}
+
+.burger-promo__title {
+  font-family: "Fredoka", sans-serif;
+  color: #ffffff;
+  font-size: clamp(3.5rem, 8.5vw, 6.75rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: 0.04rem;
+  text-transform: uppercase;
+  /* Crisp crimson drop-offset matching the reference graphic */
+  text-shadow:
+    0.18rem 0.25rem 0 #e31837,
+    0 0.45rem 1.35rem rgba(0, 0, 0, 0.45);
+}
+
+.burger-promo__script-bottom {
+  font-family: "Pacifico", cursive;
+  color: #ffffff;
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.05;
+  transform: rotate(-5deg);
+  margin-top: -0.25rem;
+  text-shadow: 0 0.18rem 0.65rem rgba(0, 0, 0, 0.55);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 48rem) {
+  .burger-promo {
+    min-height: 21rem;
+  }
+}
+/* Top 2 Promo Boxes */
+.top-promo-grid-section {
+  background-color: #ffffff;
+  padding: 3.5rem 3.5rem 2rem;
+}
+
+.top-promo-grid {
+  max-width: 78rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.promo-card {
+  position: relative;
+  min-height: 20.5rem;
+  border-radius: 1.5rem;
+  padding: 2.25rem 2rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  box-shadow: 0 0.85rem 2rem rgba(15, 23, 42, 0.14);
+}
+
+/* Inner dashed border frame matching the cards */
+.promo-card::after {
+  content: "";
+  position: absolute;
+  inset: 0.7rem;
+  border: 0.12rem dashed rgba(255, 255, 255, 0.45);
+  border-radius: 1.1rem;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.promo-card--red {
+  background: radial-gradient(circle at 25% 30%, #ff2b52 0%, #c9082c 82%);
+  color: #ffffff;
+}
+
+.promo-card--navy {
+  background: radial-gradient(circle at 22% 28%, #1637a8 0%, #07155c 85%);
+  color: #ffffff;
+}
+
+.promo-card__sparkles {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(0.16rem 0.16rem at 14% 24%, rgba(255, 255, 255, 0.75) 99%, transparent),
+    radial-gradient(0.22rem 0.22rem at 48% 18%, rgba(255, 255, 255, 0.6) 99%, transparent),
+    radial-gradient(0.15rem 0.15rem at 8% 78%, rgba(255, 255, 255, 0.7) 99%, transparent),
+    radial-gradient(0.2rem 0.2rem at 62% 84%, rgba(255, 255, 255, 0.55) 99%, transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.promo-card__text {
+  position: relative;
+  z-index: 2;
+  max-width: 17.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.promo-card__title {
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: 0.02rem;
+  text-transform: uppercase;
+  text-shadow: 0 0.2rem 0.45rem rgba(0, 0, 0, 0.25);
+}
+
+.promo-card__subtitle {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.94);
+  font-weight: 500;
+}
+
+.promo-card__btn {
+  display: inline-block;
+  margin-top: 0.5rem;
+  background-color: #e31837;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06rem;
+  text-transform: uppercase;
+  padding: 0.7rem 1.55rem;
+  border-radius: 999rem;
+  box-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.promo-card__btn:hover {
+  transform: translateY(-0.12rem);
+  background-color: #ff1f42;
+}
+
+/* Right-Side Visuals */
+.promo-card__visual {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.promo-card__img--flatlay {
+  width: 13.5rem;
+  height: 13.5rem;
+  object-fit: cover;
+  border-radius: 0.85rem;
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.3);
+}
+
+.promo-card__img--board {
+  width: 15.5rem;
+  height: 15.5rem;
+  object-fit: contain;
+  margin-right: -1.5rem;
+  filter: drop-shadow(0 0.85rem 1.5rem rgba(0, 0, 0, 0.42));
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 68rem) {
+  .top-promo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .top-promo-grid-section {
+    padding: 2.5rem 1.25rem 1.5rem;
+  }
+
+  .promo-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 2rem 1.5rem;
+  }
+
+  .promo-card__visual {
+    align-self: center;
+    margin-top: 0.5rem;
+  }
+
+  .promo-card__img--flatlay {
+    width: 11.5rem;
+    height: 11.5rem;
+  }
+
+  .promo-card__img--board {
+    width: 13rem;
+    height: 13rem;
+    margin-right: 0;
   }
 }
