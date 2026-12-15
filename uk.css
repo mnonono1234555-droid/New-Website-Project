@@ -1,0 +1,711 @@
+:root {
+  --bg-crimson-dark: #b90829;
+  --bg-crimson-bright: #ff2b4e;
+  --bg-ray-light: #ff4766;
+  --ink-white: #ffffff;
+  --ink-navy: #0a1b6b;
+  --accent-red: #e31837;
+  --accent-blue: #14369d;
+  --radius-pill: 999rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background-color: var(--bg-crimson-dark);
+  color: var(--ink-white);
+  overflow-x: hidden;
+}
+
+/* Hero Container & Radial Rays */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding: 1.5rem 3.5rem 3rem;
+  background: radial-gradient(circle at 68% 55%, var(--bg-crimson-bright) 0%, var(--bg-crimson-dark) 78%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.hero__rays {
+  position: absolute;
+  inset: -35%;
+  background: repeating-conic-gradient(
+    from 0deg at 68% 56%,
+    rgba(255, 255, 255, 0.08) 0deg 8deg,
+    transparent 8deg 20deg
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero__sparkles {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(0.18rem 0.18rem at 15% 28%, rgba(255, 255, 255, 0.75) 99%, transparent),
+    radial-gradient(0.25rem 0.25rem at 34% 18%, rgba(255, 255, 255, 0.65) 99%, transparent),
+    radial-gradient(0.16rem 0.16rem at 52% 42%, rgba(255, 255, 255, 0.8) 99%, transparent),
+    radial-gradient(0.22rem 0.22rem at 82% 24%, rgba(255, 255, 255, 0.7) 99%, transparent),
+    radial-gradient(0.28rem 0.28rem at 91% 68%, rgba(255, 255, 255, 0.55) 99%, transparent),
+    radial-gradient(0.15rem 0.15rem at 24% 82%, rgba(255, 255, 255, 0.7) 99%, transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* String Lights */
+.string-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 2rem;
+  border-top: 0.125rem solid rgba(255, 255, 255, 0.35);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.bulb {
+  width: 0.65rem;
+  height: 0.95rem;
+  border-radius: 50% 50% 45% 45%;
+  margin-top: 0.25rem;
+  box-shadow: 0 0.15rem 0.75rem currentColor;
+}
+
+.bulb:nth-child(even) {
+  transform: translateY(0.35rem);
+}
+
+.bulb--red { background: #ff3b5c; color: #ff3b5c; }
+.bulb--blue { background: #38bdf8; color: #38bdf8; }
+.bulb--yellow { background: #facc15; color: #facc15; }
+.bulb--green { background: #4ade80; color: #4ade80; }
+
+/* Navbar */
+.navbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-top: 0.75rem;
+}
+
+.delivery-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background-color: var(--ink-white);
+  color: var(--ink-navy);
+  text-decoration: none;
+  padding: 0.55rem 1.25rem;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+
+.delivery-pill__icon {
+  font-size: 1.35rem;
+}
+
+.delivery-pill__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.delivery-pill__text small {
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.delivery-pill__text strong {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.03rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  margin: 0 auto;
+}
+
+.nav-link {
+  color: var(--ink-white);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06rem;
+  text-transform: uppercase;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link--active {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 0.4rem;
+}
+
+.nav-link:not(.nav-link--active) {
+  opacity: 0.92;
+}
+
+.brand-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  background-color: var(--accent-red);
+  border: 0.22rem solid var(--ink-white);
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.22);
+  text-decoration: none;
+  color: var(--ink-white);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.brand-badge__top {
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.08rem;
+}
+
+.brand-badge__script {
+  font-family: "Pacifico", cursive;
+  font-size: 1.45rem;
+  transform: rotate(-6deg);
+  margin: 0.05rem 0;
+}
+
+.brand-badge__sub {
+  font-size: 0.45rem;
+  font-weight: 800;
+  letter-spacing: 0.06rem;
+}
+
+/* Hero Main Grid */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.hero__eyebrow-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.new-year-tag {
+  background-color: var(--accent-blue);
+  color: var(--ink-white);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0.35rem 0.9rem rgba(0, 0, 0, 0.2);
+}
+
+.script-tagline {
+  font-family: "Pacifico", cursive;
+  font-size: 2.35rem;
+  font-weight: 400;
+  line-height: 1.1;
+  transform: rotate(-5deg);
+  text-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.25);
+}
+
+.hero__title {
+  display: flex;
+  flex-direction: column;
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(3.75rem, 7vw, 6.25rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.02rem;
+  text-transform: uppercase;
+  text-shadow: 0 0.35rem 0 rgba(128, 3, 25, 0.55);
+}
+
+.cta-btn {
+  display: inline-block;
+  margin-top: 0.5rem;
+  background-color: var(--ink-navy);
+  color: var(--ink-white);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.08rem;
+  padding: 0.95rem 2.35rem;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.cta-btn:hover {
+  transform: translateY(-0.15rem);
+  background-color: #102a9e;
+}
+
+/* Pizza Visual & Stamp */
+.hero__visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pizza-img {
+  width: min(100%, 34rem);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  filter: drop-shadow(0 1.25rem 2rem rgba(0, 0, 0, 0.35));
+}
+
+.stamp-badge {
+  position: absolute;
+  left: 4%;
+  top: 46%;
+  transform: translateY(-50%) rotate(-14deg);
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  background-color: var(--accent-blue);
+  border: 0.2rem solid var(--ink-white);
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.4rem;
+  z-index: 3;
+}
+
+.stamp-badge span {
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.04rem;
+  line-height: 1.1;
+}
+
+.stamp-badge strong {
+  font-size: 1.25rem;
+  margin: 0.15rem 0;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 64rem) {
+  .hero {
+    padding: 1.5rem 1.75rem 2.5rem;
+  }
+
+  .hero__content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero__copy {
+    align-items: center;
+  }
+
+  .hero__eyebrow-row {
+    justify-content: center;
+  }
+
+  .stamp-badge {
+    left: 2%;
+    width: 5.25rem;
+    height: 5.25rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .navbar {
+    flex-direction: column;
+  }
+
+  .nav-links {
+    gap: 1rem;
+  }
+}
+/* About / Brand Story Section */
+.about-section {
+  position: relative;
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(#e5e7eb 0.08rem, transparent 0.08rem),
+    radial-gradient(#f1f5f9 0.08rem, #ffffff 0.08rem);
+  background-size: 2.5rem 2.5rem;
+  background-position: 0 0, 1.25rem 1.25rem;
+  color: #334155;
+  padding: 5rem 3.5rem 0;
+  overflow: hidden;
+}
+
+/* Top-Right Tilted Stamp */
+.favorite-stamp {
+  position: absolute;
+  top: 2.25rem;
+  right: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: rotate(-12deg);
+  user-select: none;
+  z-index: 3;
+}
+
+.favorite-stamp__top,
+.favorite-stamp__bottom {
+  color: #e31837;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+}
+
+.favorite-stamp__script {
+  font-family: "Pacifico", cursive;
+  color: #0a1b6b;
+  font-size: 1.55rem;
+  line-height: 1.05;
+  margin: 0.05rem 0;
+}
+
+.favorite-stamp__script::before,
+.favorite-stamp__script::after {
+  content: " • ";
+  font-size: 0.85rem;
+  vertical-align: middle;
+}
+
+/* Main 2-Column Layout */
+.about-section__container {
+  max-width: 78rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+/* Left Collage & Chef Portrait */
+.about-collage {
+  position: relative;
+  min-height: 33rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.chef-portrait {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 24rem);
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 0.75rem 1.5rem rgba(15, 23, 42, 0.14));
+}
+
+.collage-card {
+  position: absolute;
+  background-color: #ffffff;
+  border: 0.35rem solid #ffffff;
+  box-shadow: 0 0.85rem 2rem rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.collage-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.collage-card--circle {
+  width: 10.5rem;
+  height: 10.5rem;
+  border-radius: 50%;
+  left: 2%;
+  bottom: 34%;
+}
+
+.collage-card--top-right {
+  width: 12.5rem;
+  height: 11.5rem;
+  border-radius: 0.5rem;
+  top: 4%;
+  right: 8%;
+  transform: rotate(-10deg);
+}
+
+.collage-card--bottom-right {
+  width: 11rem;
+  height: 9.5rem;
+  border-radius: 0.5rem;
+  bottom: 18%;
+  right: 10%;
+  transform: rotate(9deg);
+}
+
+.owner-pill {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 16%;
+  z-index: 3;
+  background-color: #0a1b6b;
+  color: #ffffff;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03rem;
+  padding: 0.55rem 1.45rem;
+  border-radius: 0.65rem;
+  transform: rotate(7deg);
+  box-shadow: 0 0.5rem 1.15rem rgba(10, 27, 107, 0.32);
+}
+
+/* Right Copy Column */
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-bottom: 4.5rem;
+}
+
+.about-copy__script {
+  font-family: "Pacifico", cursive;
+  color: #e31837;
+  font-size: 2.35rem;
+  line-height: 1.1;
+  transform: rotate(-5deg);
+  margin-bottom: 0.35rem;
+}
+
+.about-copy__title {
+  font-family: "Fredoka", sans-serif;
+  color: #0a1b6b;
+  font-size: clamp(2.5rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: 0.02rem;
+  text-transform: uppercase;
+  margin-bottom: 1.35rem;
+}
+
+.about-copy__desc {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: #475569;
+  max-width: 34rem;
+  margin-bottom: 2rem;
+}
+
+.about-btn {
+  display: inline-block;
+  background-color: #e31837;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06rem;
+  text-transform: uppercase;
+  padding: 0.95rem 2.25rem;
+  border-radius: 999rem;
+  border-bottom: 0.25rem solid #0a1b6b;
+  box-shadow: 0 0.5rem 1.25rem rgba(227, 24, 55, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.about-btn:hover {
+  transform: translateY(-0.15rem);
+  background-color: #c8102e;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 64rem) {
+  .about-section {
+    padding: 4.5rem 1.75rem 0;
+  }
+
+  .about-section__container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .about-copy {
+    order: -1;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 0;
+  }
+
+  .favorite-stamp {
+    top: 1.25rem;
+    right: 1.5rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .about-collage {
+    min-height: 26rem;
+  }
+
+  .collage-card--circle {
+    width: 7.5rem;
+    height: 7.5rem;
+  }
+
+  .collage-card--top-right {
+    width: 9rem;
+    height: 8.5rem;
+  }
+
+  .collage-card--bottom-right {
+    width: 8rem;
+    height: 7rem;
+  }
+
+  .owner-pill {
+    left: 10%;
+    font-size: 0.8rem;
+  }
+}
+/* Features Highlight Banner */
+.features-wrapper {
+  background-color: #ffffff;
+  padding: 4rem 3.5rem;
+}
+
+.features-banner {
+  max-width: 78rem;
+  margin: 0 auto;
+  background-color: #f6f4f4;
+  /* Subtle tiled food-doodle SVG pattern */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none' stroke='%23e2e4ea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M35 22l22 36-38-10 16-26z'/%3E%3Ccircle cx='35' cy='42' r='3'/%3E%3Ccircle cx='44' cy='47' r='2.5'/%3E%3Cpath d='M110 48c0-9 8-14 18-14s18 5 18 14H110z'/%3E%3Cpath d='M108 54h40M110 60h36c0 4-3 7-7 7h-22c-4 0-7-3-7-7z'/%3E%3Cpath d='M38 118h24l-3 26H41l-3-26z'/%3E%3Cpath d='M42 118v-8M48 118v-11M54 118v-9'/%3E%3Cpath d='M122 114h18l-2 30h-14l-2-30z'/%3E%3Cpath d='M120 114h22M133 114l5-12'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 11.25rem 11.25rem;
+  border-radius: 1.75rem;
+  padding: 3.75rem 2.75rem;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.feature-icon {
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 0.14rem solid #e31837;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.35rem;
+  box-shadow: 0 0.45rem 1.25rem rgba(15, 23, 42, 0.05);
+  transition: transform 0.22s ease;
+}
+
+.feature-item:hover .feature-icon {
+  transform: translateY(-0.2rem);
+}
+
+.feature-icon svg {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.feature-title {
+  font-family: "Fredoka", sans-serif;
+  color: #0a1b6b;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.03rem;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.feature-desc {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #475569;
+  max-width: 15.5rem;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 64rem) {
+  .features-wrapper {
+    padding: 3rem 1.75rem;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem 1.75rem;
+  }
+}
+
+@media (max-width: 36rem) {
+  .features-banner {
+    padding: 2.75rem 1.5rem;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+}
